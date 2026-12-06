@@ -52,7 +52,7 @@ These rules are supported by [`AGENTS.md`](../AGENTS.md), [`prisma/schema.prisma
 
 ## Git context at initialization
 
-The repository is at commit `6683685b73168f102e4544103bbed68855791f0d`. Recent history is primarily dependency maintenance, provider hardening, external authentication, and documentation automation. High-signal provider changes added bounded pagination, reviewer-assigned GitHub/GitLab work, GitLab merge-request ID prefixes, and GitHub Enterprise base-URL support. The working tree has an unstaged modification to [`.github/workflows/openwiki-update.yml`](../.github/workflows/openwiki-update.yml); [operations and testing](./operations/testing.md) records it as working-tree state rather than committed application behavior.
+The repository is currently at commit `4a2e6863d5210e6c4072f5cd140807f10b2eca7c`. The latest change fixes session revocation and idle session timeout: Auth.js JWT validation now checks the database on every request using app-owned time claims, and user/admin mutations stamp revocation timestamps. The working tree is clean. The design rationale and migration caveats are in [ADR 0006](../docs/adr/0006-session-validity-per-request.md); runtime boundaries are summarized in the [architecture overview](./architecture/overview.md).
 
 ## Backlog
 
