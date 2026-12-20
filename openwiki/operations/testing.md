@@ -21,7 +21,7 @@ For schema work, run `npx prisma migrate status` before `npx prisma migrate dev`
 | Integration | `tests/integration/` | API/session/Prisma behavior and synchronization orchestration |
 | E2E | `tests/e2e/` | setup, dashboard, providers/projects, Today, admin, account, and OIDC flows |
 
-Jest uses V8 coverage and a global 95% line threshold. Playwright starts `npm run dev`, runs Chromium, uses one worker in CI, and retains traces on first retry. The practical verification matrix is: targeted unit tests for libraries/providers; integration tests for API ownership and schema behavior; E2E for visible workflows; lint and build for all consequential changes.
+Jest uses V8 coverage and a global 95% line threshold. Playwright starts `npm run dev`, runs Chromium, uses one worker in CI, and retains traces on first retry. Session security has focused coverage in [`tests/integration/auth/session-revocation.test.ts`](../../tests/integration/auth/session-revocation.test.ts) and [`tests/e2e/flows/session-revocation.spec.ts`](../../tests/e2e/flows/session-revocation.spec.ts): they cover demotion, suspension, deletion, password changes, reactivation/re-promotion, idle timeout, real-input activity reporting, and the distinction between keeping the password-changing browser and revoking other sessions. The practical verification matrix is: targeted unit tests for libraries/providers; integration tests for API ownership, session validity, and schema behavior; E2E for visible workflows; lint and build for all consequential changes.
 
 The [synchronization workflow](../workflows/synchronization.md) and [provider integrations](../integrations/providers.md) identify the highest-risk behavioral cases.
 
@@ -29,7 +29,7 @@ The [synchronization workflow](../workflows/synchronization.md) and [provider in
 
 `.github/workflows/ci.yml` runs lint, Jest/coverage, and build on Node 22. Container publishing builds AMD64 and ARM64 images on version tags or manual dispatch. Release automation tags from `package.json`, publishes images, creates a prerelease, and backmerges `main` to `develop`. Contributors are directed to submit PRs against `develop`; direct PRs to `main` are restricted by workflow policy.
 
-At this initialization, `git status --short` reports an unstaged modification to [`.github/workflows/openwiki-update.yml`](../../.github/workflows/openwiki-update.yml). Its current workflow runs daily at 08:00 UTC or manually, installs OpenWiki 0.2.5 with Mermaid/jsdom validation, and opens an `openwiki/update` pull request. The uncommitted workflow switches to OpenRouter model `z-ai/glm-5.2` and adds LangSmith variables; do not treat those details as committed application behavior.
+The repository is currently clean. The committed OpenWiki workflow in [`.github/workflows/openwiki-update.yml`](../../.github/workflows/openwiki-update.yml) runs daily at 08:00 UTC or manually, installs OpenWiki 0.2.5 with Mermaid/jsdom validation, and opens an `openwiki/update` pull request.
 
 ## Operational watch-outs
 
