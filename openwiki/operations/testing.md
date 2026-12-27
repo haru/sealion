@@ -23,7 +23,7 @@ For schema work, run `npx prisma migrate status` before `npx prisma migrate dev`
 
 Jest uses V8 coverage and a global 95% line threshold. Playwright starts `npm run dev`, runs Chromium, uses one worker in CI, and retains traces on first retry. The practical verification matrix is: targeted unit tests for libraries/providers; integration tests for API ownership and schema behavior; E2E for visible workflows; lint and build for all consequential changes.
 
-The [synchronization workflow](../workflows/synchronization.md) and [provider integrations](../integrations/providers.md) identify the highest-risk behavioral cases.
+The [synchronization workflow](../workflows/synchronization.md) and [provider integrations](../integrations/providers.md) identify the highest-risk behavioral cases. Session security changes should target `tests/integration/auth/session-revocation.test.ts` and `tests/e2e/flows/session-revocation.spec.ts`; cover per-request rejection for inactive/deleted users, password changes, admin revocation, idle timeout, legacy claims, and explicit activity updates. The pure decision rules are also covered by `tests/unit/lib/auth/session-validity.test.ts`.
 
 ## CI, release, and repository state
 
